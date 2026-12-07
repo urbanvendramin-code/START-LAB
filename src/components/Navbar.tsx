@@ -39,15 +39,43 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Banner (Interreg Logo) - White Background */}
-      <div className="bg-white border-b border-slate-200/60 px-4 sm:px-6 lg:px-8 py-2 sm:py-3 flex items-center justify-center relative z-40 w-full">
-        <div className="max-w-[1600px] mx-auto w-full flex justify-center">
+      {/* Top Banner (Interreg Logo) - Frosted Winter White Background */}
+      <div className="bg-gradient-to-b from-sky-50/90 via-white to-white border-b border-sky-200/70 px-4 sm:px-6 lg:px-8 py-2 sm:py-3 flex items-center justify-center relative z-40 w-full overflow-hidden">
+        {/* Subtle decorative corner frost crystals */}
+        <svg aria-hidden="true" viewBox="0 0 64 64" className="hidden sm:block absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 text-sky-400/25 pointer-events-none">
+          <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none">
+            <line x1="32" y1="6" x2="32" y2="58" />
+            <line x1="9.5" y1="19" x2="54.5" y2="45" />
+            <line x1="9.5" y1="45" x2="54.5" y2="19" />
+            <polyline points="26,12 32,18 38,12" />
+            <polyline points="26,52 32,46 38,52" />
+            <polyline points="12,26 19,24.5 17.5,17.5" />
+            <polyline points="46.5,46.5 45,39.5 52,38" />
+            <polyline points="17.5,46.5 19,39.5 12,38" />
+            <polyline points="52,26 45,24.5 46.5,17.5" />
+          </g>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 64 64" className="hidden sm:block absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 text-sky-400/25 pointer-events-none">
+          <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none">
+            <line x1="32" y1="6" x2="32" y2="58" />
+            <line x1="9.5" y1="19" x2="54.5" y2="45" />
+            <line x1="9.5" y1="45" x2="54.5" y2="19" />
+            <polyline points="26,12 32,18 38,12" />
+            <polyline points="26,52 32,46 38,52" />
+            <polyline points="12,26 19,24.5 17.5,17.5" />
+            <polyline points="46.5,46.5 45,39.5 52,38" />
+            <polyline points="17.5,46.5 19,39.5 12,38" />
+            <polyline points="52,26 45,24.5 46.5,17.5" />
+          </g>
+        </svg>
+
+        <div className="max-w-[1600px] mx-auto w-full flex justify-center relative z-10">
           <Link 
             to="/" 
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             <img 
-              src="https://res.cloudinary.com/pithqpe2/image/upload/v1788421079/Adesivo_SPF_progetti_finanziati_START_bw.png" 
+              src="https://ik.imagekit.io/utigodgni/Adesivo_SPF%20progetti%20finanziati_START_bw.png" 
               alt="Start Logo" 
               className="h-[50px] xs:h-[65px] sm:h-[80px] md:h-[107px] w-auto object-contain opacity-95 hover:opacity-100 transition-opacity"
               referrerPolicy="no-referrer"
@@ -56,8 +84,22 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Header (Start Lab Logo & Navigation) - Black Background */}
-      <div className="bg-slate-950 border-b border-slate-900 px-4 sm:px-6 lg:px-8 sticky top-0 z-50 shadow-md relative">
+      {/* Main Header (Start Lab Logo & Navigation) - Winter Night Slate Background */}
+      <div className="bg-gradient-to-r from-[#070d18] via-[#0c172a] to-[#070d18] border-b border-sky-400/20 px-4 sm:px-6 lg:px-8 sticky top-0 z-50 shadow-[0_8px_30px_rgba(8,22,48,0.35)] relative">
+        {/* Top Frost Shimmer Hairline */}
+        <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-300/70 to-transparent pointer-events-none animate-winter-shimmer" />
+        {/* Delicate Icicle/Frost Ridge Trim along bottom edge */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 10"
+          preserveAspectRatio="none"
+          className="absolute left-0 right-0 -bottom-[7px] w-full h-[7px] text-sky-200/35 pointer-events-none"
+        >
+          <path
+            d="M0,0 L1200,0 L1200,2 Q1170,9 1140,2 Q1110,7 1080,1 Q1050,9 1020,2 Q990,6 960,1 Q930,9 900,2 Q870,7 840,1 Q810,9 780,2 Q750,6 720,1 Q690,9 660,2 Q630,7 600,1 Q570,9 540,2 Q510,6 480,1 Q450,9 420,2 Q390,7 360,1 Q330,9 300,2 Q270,6 240,1 Q210,9 180,2 Q150,7 120,1 Q90,9 60,2 Q30,7 0,2 Z"
+            fill="currentColor"
+          />
+        </svg>
         <div className="max-w-[1600px] mx-auto min-h-16 xs:min-h-20 lg:min-h-22 py-2.5 lg:py-2 flex items-center justify-between w-full gap-2 xl:gap-6">
           <Link 
             to="/" 
@@ -69,7 +111,7 @@ export default function Navbar() {
           >
             <div className="absolute inset-0 bg-brand-red/10 rounded-full blur-xl scale-75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
             <img 
-              src="https://res.cloudinary.com/pithqpe2/image/upload/v1788421405/LOGO2.png" 
+              src="https://ik.imagekit.io/utigodgni/Start_Lab_color_transparent.png" 
               alt="Start Lab Logo" 
               className="w-[188px] xs:w-[228px] sm:w-[250px] md:w-[270px] lg:w-[228px] xl:w-[270px] 2xl:w-[312px] h-auto object-contain relative z-10"
               referrerPolicy="no-referrer"

@@ -517,5 +517,21 @@
     "fri": "Fri",
     "sat": "Sat",
     "sun": "Sun"
+  },
+  "instagram_news": {
+    "badge": "@start_lab_goriska",
+    "title": "News & Instagram",
+    "subtitle": "Latest posts, workshop highlights, and live updates from our innovation hub in Solkan.",
+    "follow_btn": "Follow @start_lab_goriska",
+    "view_post": "View on Instagram",
+    "reel_badge": "Video",
+    "album_badge": "Album",
+    "prev_slide": "Previous posts",
+    "next_slide": "Next posts",
+    "close": "Close",
+    "profile_title": "Follow live updates on Instagram",
+    "profile_desc": "On @start_lab_goriska we regularly share highlights from workshops, hackathons, robotics, 3D printing, and young creators' projects.",
+    "open_instagram": "Open Instagram profile",
+    "open_calendar": "Event calendar"
   }
 }

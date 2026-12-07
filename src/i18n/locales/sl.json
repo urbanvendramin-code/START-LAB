@@ -517,5 +517,21 @@
     "fri": "Pet",
     "sat": "Sob",
     "sun": "Ned"
+  },
+  "instagram_news": {
+    "badge": "@start_lab_goriska",
+    "title": "Novice & Instagram",
+    "subtitle": "Zadnje objave, utrinki z delavnic in aktualno dogajanje iz našega laboratorija v Solkanu.",
+    "follow_btn": "Sledi @start_lab_goriska",
+    "view_post": "Poglej na Instagramu",
+    "reel_badge": "Video",
+    "album_badge": "Galerija",
+    "prev_slide": "Prejšnje objave",
+    "next_slide": "Naslednje objave",
+    "close": "Zapri",
+    "profile_title": "Spremljaj dogajanje v živo na Instagramu",
+    "profile_desc": "Na profilu @start_lab_goriska redno delimo utrinke z delavnic, hekatonov, robotike, 3D tiska in projektov mladih ustvarjalcev.",
+    "open_instagram": "Odpri Instagram profil",
+    "open_calendar": "Koledar dogodkov"
   }
 }

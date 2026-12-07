@@ -517,5 +517,21 @@
     "fri": "Ven",
     "sat": "Sab",
     "sun": "Dom"
+  },
+  "instagram_news": {
+    "badge": "@start_lab_goriska",
+    "title": "Notizie & Instagram",
+    "subtitle": "Gli ultimi post, i momenti dai laboratori e le novità dal nostro centro di Solkan.",
+    "follow_btn": "Segui @start_lab_goriska",
+    "view_post": "Vedi su Instagram",
+    "reel_badge": "Video",
+    "album_badge": "Galleria",
+    "prev_slide": "Post precedenti",
+    "next_slide": "Post successivi",
+    "close": "Chiudi",
+    "profile_title": "Segui le attività dal vivo su Instagram",
+    "profile_desc": "Sul profilo @start_lab_goriska condividiamo regolarmente momenti dai laboratori, hackathon, robotica, stampa 3D e progetti dei giovani creatori.",
+    "open_instagram": "Apri profilo Instagram",
+    "open_calendar": "Calendario eventi"
   }
 }

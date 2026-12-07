@@ -16,13 +16,13 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden;
+    @apply bg-[#f2f7fd] text-slate-900 font-sans antialiased overflow-x-hidden;
   }
 }
 
-/* Futuristic Tech Glassmorphism cards */
+/* Winter Frosted Tech Glassmorphism cards */
 .play-card {
-  @apply bg-white/90! backdrop-blur-md border border-slate-200/80 rounded-[2rem] shadow-[0_8px_30px_rgba(15,23,42,0.03)] hover:shadow-[0_16px_40px_rgba(222,59,59,0.06)] hover:border-brand-red/30 transition-all duration-300;
+  @apply bg-white/88! backdrop-blur-md border border-sky-200/75 rounded-[2rem] shadow-[0_8px_30px_rgba(14,116,144,0.06)] hover:shadow-[0_16px_40px_rgba(56,189,248,0.14)] hover:border-sky-400/50 transition-all duration-300;
 }
 
 /* High contrast cyber kinetic buttons */
@@ -103,4 +103,40 @@
   will-change: transform;
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes winter-shimmer {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-winter-shimmer {
+  animation: winter-shimmer 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-inventor-float,
+  .animate-inventor-scan,
+  .animate-float,
+  .animate-winter-shimmer {
+    animation: none !important;
+  }
+}
 
