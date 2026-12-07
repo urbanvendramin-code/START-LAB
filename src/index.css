@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -16,13 +16,13 @@
 
 @layer base {
   body {
-    @apply bg-[#f2f7fd] text-slate-900 font-sans antialiased overflow-x-hidden;
+    @apply bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden;
   }
 }
 
-/* Winter Frosted Tech Glassmorphism cards */
+/* High contrast tech cards */
 .play-card {
-  @apply bg-white/88! backdrop-blur-md border border-sky-200/75 rounded-[2rem] shadow-[0_8px_30px_rgba(14,116,144,0.06)] hover:shadow-[0_16px_40px_rgba(56,189,248,0.14)] hover:border-sky-400/50 transition-all duration-300;
+  @apply bg-white/95! backdrop-blur-md border border-slate-200/80 rounded-[2rem] shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.08)] hover:border-slate-300 transition-all duration-300;
 }
 
 /* High contrast cyber kinetic buttons */
@@ -117,25 +117,11 @@
   will-change: transform;
 }
 
-@keyframes winter-shimmer {
-  0%, 100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-.animate-winter-shimmer {
-  animation: winter-shimmer 4s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-inventor-float,
   .animate-inventor-scan,
-  .animate-float,
-  .animate-winter-shimmer {
+  .animate-float {
     animation: none !important;
   }
 }

@@ -1,17 +1,16 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 
-interface FrostParticle {
+interface TechParticle {
   x: number;
   y: number;
   vx: number;
   vy: number;
   size: number;
   color: string;
-  type: 'crystal' | 'dot' | 'hexagon';
+  type: 'cross' | 'dot' | 'hexagon';
   angle: number;
   rotationSpeed: number;
-  swayOffset: number;
 }
 
 export default function TechBackground() {
@@ -28,14 +27,14 @@ export default function TechBackground() {
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     let animationFrameId = 0;
-    let particles: FrostParticle[] = [];
-    const particleCount = window.innerWidth < 768 ? 22 : 52;
+    let particles: TechParticle[] = [];
+    const particleCount = window.innerWidth < 768 ? 22 : 46;
 
     const colors = [
-      'rgba(14, 165, 233, 0.42)',  // Glacier Sky
-      'rgba(56, 189, 248, 0.45)',  // Frost Blue
-      'rgba(2, 132, 199, 0.32)',   // Deep Ice
-      'rgba(103, 232, 249, 0.45)', // Arctic Cyan
+      'rgba(222, 59, 59, 0.28)',   // Brand Red
+      'rgba(37, 99, 235, 0.28)',   // Tech Blue
+      'rgba(13, 148, 136, 0.26)',  // Lab Teal
+      'rgba(100, 116, 139, 0.28)', // Slate
     ];
 
     const resizeCanvas = () => {
@@ -46,19 +45,18 @@ export default function TechBackground() {
 
     const initParticles = () => {
       particles = [];
-      const types: Array<'crystal' | 'dot' | 'hexagon'> = ['crystal', 'dot', 'hexagon'];
+      const types: Array<'cross' | 'dot' | 'hexagon'> = ['cross', 'dot', 'hexagon'];
       for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: Math.random() * 0.42 + 0.18, // Gentle winter downward drift
-          size: Math.random() * 4.5 + 2.5,
+          vx: (Math.random() - 0.5) * 0.38,
+          vy: (Math.random() - 0.5) * 0.38,
+          size: Math.random() * 4 + 2.5,
           color: colors[Math.floor(Math.random() * colors.length)],
           type: types[Math.floor(Math.random() * types.length)],
           angle: Math.random() * Math.PI * 2,
-          rotationSpeed: (Math.random() - 0.5) * 0.012,
-          swayOffset: Math.random() * Math.PI * 2,
+          rotationSpeed: (Math.random() - 0.5) * 0.01,
         });
       }
     };
@@ -76,29 +74,16 @@ export default function TechBackground() {
       context.stroke();
     };
 
-    const drawIceCrystal = (context: CanvasRenderingContext2D, size: number) => {
+    const drawCross = (context: CanvasRenderingContext2D, size: number) => {
       context.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const a = (Math.PI / 3) * i;
-        const xEnd = Math.cos(a) * size;
-        const yEnd = Math.sin(a) * size;
-        context.moveTo(0, 0);
-        context.lineTo(xEnd, yEnd);
-
-        const bx = Math.cos(a) * (size * 0.6);
-        const by = Math.sin(a) * (size * 0.6);
-        const bLen = size * 0.3;
-        context.moveTo(bx, by);
-        context.lineTo(bx + Math.cos(a + 0.6) * bLen, by + Math.sin(a + 0.6) * bLen);
-        context.moveTo(bx, by);
-        context.lineTo(bx + Math.cos(a - 0.6) * bLen, by + Math.sin(a - 0.6) * bLen);
-      }
+      context.moveTo(-size, 0);
+      context.lineTo(size, 0);
+      context.moveTo(0, -size);
+      context.lineTo(0, size);
       context.stroke();
     };
 
-    let tick = 0;
     const drawFrame = (animateMotion: boolean) => {
-      tick += 1;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.1;
@@ -108,14 +93,12 @@ export default function TechBackground() {
         const p1 = particles[i];
 
         if (animateMotion) {
-          p1.x += p1.vx + Math.sin(tick * 0.015 + p1.swayOffset) * 0.18;
+          p1.x += p1.vx;
           p1.y += p1.vy;
           p1.angle += p1.rotationSpeed;
 
-          if (p1.y > canvas.height + 16) {
-            p1.y = -16;
-            p1.x = Math.random() * canvas.width;
-          }
+          if (p1.y < -16) p1.y = canvas.height + 16;
+          else if (p1.y > canvas.height + 16) p1.y = -16;
           if (p1.x < -16) p1.x = canvas.width + 16;
           else if (p1.x > canvas.width + 16) p1.x = -16;
         }
@@ -127,18 +110,18 @@ export default function TechBackground() {
         ctx.fillStyle = p1.color;
         ctx.lineWidth = 1.1;
 
-        if (p1.type === 'crystal') {
-          drawIceCrystal(ctx, p1.size * 1.45);
+        if (p1.type === 'cross') {
+          drawCross(ctx, p1.size * 1.15);
         } else if (p1.type === 'hexagon') {
-          drawHexagon(ctx, 0, 0, p1.size * 1.5);
+          drawHexagon(ctx, 0, 0, p1.size * 1.4);
         } else {
           ctx.beginPath();
-          ctx.arc(0, 0, p1.size * 0.75, 0, Math.PI * 2);
+          ctx.arc(0, 0, p1.size * 0.65, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
 
-        // Frost constellation lines between nearby ice crystals
+        // Tech constellation lines between nearby nodes
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p1.x - p2.x;
@@ -146,34 +129,34 @@ export default function TechBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           const maxDist = 125;
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.16;
+            const alpha = (1 - dist / maxDist) * 0.12;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.strokeStyle = `rgba(100, 116, 139, ${alpha})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
 
-        // Gentle frost attraction to cursor
+        // Subtle node attraction to cursor
         const mdx = p1.x - mouseRef.current.x;
         const mdy = p1.y - mouseRef.current.y;
         const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-        const mouseRange = 200;
+        const mouseRange = 180;
 
         if (mDist < mouseRange && mDist > 0) {
-          const alpha = (1 - mDist / mouseRange) * 0.35;
+          const alpha = (1 - mDist / mouseRange) * 0.28;
           ctx.beginPath();
           ctx.moveTo(p1.x, p1.y);
           ctx.lineTo(mouseRef.current.x, mouseRef.current.y);
-          ctx.strokeStyle = `rgba(14, 165, 233, ${alpha})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(222, 59, 59, ${alpha})`;
+          ctx.lineWidth = 0.9;
           ctx.stroke();
 
           if (animateMotion) {
             const force = (mouseRange - mDist) / mouseRange;
-            p1.x -= (mdx / mDist) * force * 0.32;
+            p1.x -= (mdx / mDist) * force * 0.25;
             p1.y -= (mdy / mDist) * force * 0.25;
           }
         }
@@ -227,30 +210,30 @@ export default function TechBackground() {
   }, []);
 
   return (
-    <div className="fixed inset-0 -z-30 overflow-hidden pointer-events-none select-none bg-[#f2f7fd]">
-      {/* Cool Arctic Winter Frost Mist */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#edf5fd]/90 via-[#f4f8fc]/90 to-[#eef6ff]/95" />
+    <div className="fixed inset-0 -z-30 overflow-hidden pointer-events-none select-none bg-slate-50">
+      {/* Subtle Light Tech Base */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-slate-50/90 to-slate-100/80" />
 
-      {/* Subtle Winter Aurora & Glacier Ambient Blooms */}
+      {/* Subtle Ambient Brand Blooms */}
       <motion.div
         animate={{
-          x: [0, 45, -25, 0],
-          y: [0, 35, 60, 0],
-          scale: [1, 1.12, 0.96, 1],
+          x: [0, 40, -20, 0],
+          y: [0, 30, 50, 0],
+          scale: [1, 1.1, 0.96, 1],
         }}
         transition={{
           duration: 24,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute top-[-12%] left-[-6%] w-[52vw] h-[52vw] rounded-full bg-linear-to-tr from-sky-400/14 via-cyan-300/10 to-indigo-300/8 blur-[130px]"
+        className="absolute top-[-12%] left-[-6%] w-[52vw] h-[52vw] rounded-full bg-linear-to-tr from-brand-red/6 via-play-yellow/5 to-play-blue/5 blur-[130px]"
       />
 
       <motion.div
         animate={{
-          x: [0, -35, 40, 0],
-          y: [0, 55, -25, 0],
-          scale: [1, 1.08, 1.04, 1],
+          x: [0, -35, 35, 0],
+          y: [0, 45, -25, 0],
+          scale: [1, 1.08, 1.03, 1],
         }}
         transition={{
           duration: 28,
@@ -258,43 +241,43 @@ export default function TechBackground() {
           ease: 'easeInOut',
           delay: 2,
         }}
-        className="absolute bottom-[-12%] right-[2%] w-[46vw] h-[46vw] rounded-full bg-linear-to-bl from-blue-400/10 via-sky-300/12 to-teal-300/8 blur-[130px]"
+        className="absolute bottom-[-12%] right-[2%] w-[46vw] h-[46vw] rounded-full bg-linear-to-bl from-play-blue/6 via-play-teal/6 to-slate-200/20 blur-[130px]"
       />
 
-      {/* Dynamic Frost Crystal Network Canvas */}
+      {/* Dynamic Tech Network Canvas */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 block h-full w-full opacity-75"
       />
 
-      {/* Frosted Blueprint Grid */}
+      {/* Engineering Blueprint Grid */}
       <div
-        className="absolute inset-0 bg-transparent opacity-35 pointer-events-none"
+        className="absolute inset-0 bg-transparent opacity-30 pointer-events-none"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px)
+            linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px)
           `,
           backgroundSize: '48px 48px',
         }}
       />
 
-      {/* Geometric Ice Crystal Reticle Accents */}
-      <div className="absolute inset-0 opacity-45">
-        <div className="absolute top-[15%] left-[8%] w-12 h-12 border-l border-t border-sky-300/70" />
-        <div className="absolute top-[15%] right-[8%] w-12 h-12 border-r border-t border-sky-300/70" />
-        <div className="absolute bottom-[15%] left-[8%] w-12 h-12 border-l border-b border-sky-300/70" />
-        <div className="absolute bottom-[15%] right-[8%] w-12 h-12 border-r border-b border-sky-300/70" />
+      {/* Geometric Drafting Reticle Accents */}
+      <div className="absolute inset-0 opacity-35">
+        <div className="absolute top-[15%] left-[8%] w-12 h-12 border-l border-t border-slate-300" />
+        <div className="absolute top-[15%] right-[8%] w-12 h-12 border-r border-t border-slate-300" />
+        <div className="absolute bottom-[15%] left-[8%] w-12 h-12 border-l border-b border-slate-300" />
+        <div className="absolute bottom-[15%] right-[8%] w-12 h-12 border-r border-b border-slate-300" />
 
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] border border-sky-300/25 rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] border border-slate-300/40 rounded-full pointer-events-none" />
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-sky-300/30 rounded-full pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-slate-300/50 rounded-full pointer-events-none"
           style={{ borderStyle: 'dashed' }}
         />
       </div>
 
-      {/* Frost Radial Vignette */}
-      <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#f3f8fd]/35 to-[#e8f2fc]/85" />
+      {/* Soft Radial Vignette */}
+      <div className="absolute inset-0 bg-radial-gradient from-transparent via-slate-50/30 to-slate-200/50" />
     </div>
   );
 }

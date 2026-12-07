@@ -7,10 +7,6 @@ interface Particle {
   vy: number;
   radius: number;
   alpha: number;
-  isCrystal: boolean;
-  angle: number;
-  rotationSpeed: number;
-  swayPhase: number;
 }
 
 export default function InventorAnimatedBackground() {
@@ -32,24 +28,19 @@ export default function InventorAnimatedBackground() {
     const isMobile = width < 768;
     const particleCount = isMobile
       ? 18
-      : Math.min(Math.floor((width * height) / 36000), 36);
+      : Math.min(Math.floor((width * height) / 36000), 34);
     const particles: Particle[] = [];
     const maxConnectionDistance = isMobile ? 105 : 130;
     const maxDistSq = maxConnectionDistance * maxConnectionDistance;
 
     for (let i = 0; i < particleCount; i++) {
-      const isCrystal = i % 3 === 0;
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: Math.random() * 0.45 + 0.22,
-        radius: isCrystal ? Math.random() * 2.5 + 3.2 : Math.random() * 1.8 + 0.9,
-        alpha: Math.random() * 0.45 + 0.25,
-        isCrystal,
-        angle: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.014,
-        swayPhase: Math.random() * Math.PI * 2,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        radius: Math.random() * 1.8 + 0.9,
+        alpha: Math.random() * 0.4 + 0.2,
       });
     }
 
@@ -66,16 +57,14 @@ export default function InventorAnimatedBackground() {
     window.addEventListener('resize', handleResize, { passive: true });
 
     let lastFrameTime = 0;
-    let tick = 0;
-    const targetFrameInterval = 1000 / 30; // Smooth 30fps ambient drift cuts CPU/GPU usage in half
+    const targetFrameInterval = 1000 / 30;
 
     const drawFrame = () => {
-      tick += 1;
       ctx.clearRect(0, 0, width, height);
 
-      // Batch all frost connection lines into fewer draw calls using squared distance
+      // Batch blueprint connection lines
       ctx.lineWidth = 0.75;
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.11)';
+      ctx.strokeStyle = 'rgba(83, 184, 255, 0.12)';
       ctx.beginPath();
       for (let i = 0; i < particles.length; i++) {
         const pi = particles[i];
@@ -91,42 +80,21 @@ export default function InventorAnimatedBackground() {
       }
       ctx.stroke();
 
-      // Update and draw frost crystals / snow nodes
+      // Update and draw blueprint nodes
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx + Math.sin(tick * 0.025 + p.swayPhase) * 0.2;
+        p.x += p.vx;
         p.y += p.vy;
-        p.angle += p.rotationSpeed;
 
         if (p.x < -12) p.x = width + 12;
         else if (p.x > width + 12) p.x = -12;
-        if (p.y > height + 12) {
-          p.y = -12;
-          p.x = Math.random() * width;
-        }
+        if (p.y < -12) p.y = height + 12;
+        else if (p.y > height + 12) p.y = -12;
 
-        if (p.isCrystal) {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.strokeStyle = `rgba(186, 230, 253, ${p.alpha})`;
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          for (let k = 0; k < 3; k++) {
-            const a = (Math.PI / 3) * k;
-            const cx = Math.cos(a) * p.radius;
-            const cy = Math.sin(a) * p.radius;
-            ctx.moveTo(-cx, -cy);
-            ctx.lineTo(cx, cy);
-          }
-          ctx.stroke();
-          ctx.restore();
-        } else {
-          ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = `rgba(83, 184, 255, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
       }
     };
 
@@ -171,12 +139,12 @@ export default function InventorAnimatedBackground() {
         }}
       />
 
-      {/* 2. Static GPU-Friendly Winter Aurora Radial Glows */}
+      {/* 2. Static GPU-Friendly Blueprint Radial Glows */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1200px] h-[600px] pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(125, 211, 252, 0.16) 0%, rgba(45, 212, 191, 0.08) 38%, rgba(28, 54, 82, 0.12) 55%, transparent 75%)',
+            'radial-gradient(ellipse at center, rgba(83, 184, 255, 0.14) 0%, rgba(28, 54, 82, 0.12) 45%, transparent 75%)',
         }}
       />
 
@@ -184,7 +152,7 @@ export default function InventorAnimatedBackground() {
         className="absolute bottom-0 right-0 w-[700px] sm:w-[1000px] h-[550px] pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(186, 230, 253, 0.12) 0%, rgba(13, 34, 58, 0.14) 45%, transparent 74%)',
+            'radial-gradient(ellipse at center, rgba(222, 59, 59, 0.09) 0%, rgba(13, 34, 58, 0.14) 45%, transparent 74%)',
         }}
       />
 

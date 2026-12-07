@@ -30,24 +30,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="py-12 bg-gradient-to-b from-white via-sky-50/40 to-sky-100/75 border-t border-sky-200/80 px-4 md:px-6 mt-auto relative overflow-hidden">
-      {/* Subtle Snowy Alpine Ridge Silhouette */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        className="absolute bottom-0 left-0 right-0 w-full h-24 sm:h-28 text-sky-200/55 pointer-events-none"
-      >
-        <path
-          d="M0,120 L0,85 L140,42 L260,78 L420,25 L580,74 L740,18 L910,70 L1070,32 L1230,68 L1360,38 L1440,62 L1440,120 Z"
-          fill="currentColor"
-        />
-        <path
-          d="M0,120 L0,98 L190,64 L340,92 L520,50 L680,88 L860,46 L1040,86 L1210,54 L1350,82 L1440,70 L1440,120 Z"
-          fill="rgba(255,255,255,0.65)"
-        />
-      </svg>
-
+    <footer className="py-12 bg-white border-t border-slate-200 px-4 md:px-6 mt-auto relative overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
         <Link to="/" className="flex items-center gap-2 h-[156px]">
           <img 
@@ -93,8 +76,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto mt-10 pt-8 border-t border-sky-200/70 text-center text-[11px] text-slate-500 font-sans leading-relaxed relative z-10">
-        <div className="grid md:grid-cols-2 gap-6 text-left bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-sky-100 mb-6 shadow-xs">
+      <div className="max-w-3xl mx-auto mt-10 pt-8 border-t border-slate-200 text-center text-[11px] text-slate-500 font-sans leading-relaxed relative z-10">
+        <div className="grid md:grid-cols-2 gap-6 text-left bg-slate-50 p-6 rounded-2xl border border-slate-200/80 mb-6">
           <div>
             <p className="text-slate-600 font-medium">
               Projekt START financira Evropska unija iz Sklada za male projekte GO!2025 programa Interreg VI-A Italija-Slovenija 2021-2027, ki ga upravlja EZTS GO.

@@ -77,5 +77,16 @@
       "/patenti": 1
     },
     "dateCreated": "2026-11-23"
+  },
+  "sid_5i7lc3xzt_mxdaeepk": {
+    "sessionId": "sid_5i7lc3xzt_mxdaeepk",
+    "ipHash": "ODkuMjEyLj",
+    "firstSeen": 1796649645177,
+    "lastSeen": 1796649645177,
+    "durationSeconds": 689,
+    "pages": {
+      "/": 1
+    },
+    "dateCreated": "2026-12-07"
   }
 }
