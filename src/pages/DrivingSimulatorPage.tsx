@@ -17,9 +17,9 @@ import {
   Zap
 } from 'lucide-react';
 
-const SIMULATOR_VIDEO_URL = "https://res.cloudinary.com/pithqpe2/video/upload/v1788419446/simulator2.mp4";
-const PHOTO_1 = "https://res.cloudinary.com/pithqpe2/image/upload/v1788419812/DSC_8096.jpg";
-const PHOTO_2 = "https://res.cloudinary.com/pithqpe2/image/upload/v1788419817/DSC_8119.jpg";
+const SIMULATOR_VIDEO_URL = "https://ik.imagekit.io/utigodgni/simulator2.mp4";
+const PHOTO_1 = "https://ik.imagekit.io/utigodgni/DSC_8096.jpg";
+const PHOTO_2 = "https://ik.imagekit.io/utigodgni/DSC_8110.jpg";
 
 export default function DrivingSimulatorPage() {
   const { t, i18n } = useTranslation();
@@ -373,7 +373,7 @@ export default function DrivingSimulatorPage() {
               <div className="lg:col-span-5 flex flex-col items-center gap-4">
                 <div className="w-48 h-48 sm:w-60 sm:h-60 rounded-[2.5rem] overflow-hidden border-4 border-slate-700 shadow-2xl bg-slate-800 relative group">
                   <img 
-                    src="https://res.cloudinary.com/pithqpe2/image/upload/v1788420590/WhatsApp_Image_2026-08-11_at_09.45.07.jpg" 
+                    src="https://ik.imagekit.io/utigodgni/WhatsApp%20Image%202026-08-11%20at%2009.45.07.jpeg" 
                     alt="Denis Lupo - Simulator Mentor" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     referrerPolicy="no-referrer"
@@ -385,7 +385,7 @@ export default function DrivingSimulatorPage() {
 
                 <div className="flex gap-2">
                   <img 
-                    src="https://res.cloudinary.com/pithqpe2/image/upload/v1788420590/WhatsApp_Image_2026-08-11_at_09.44.55.jpg" 
+                    src="https://ik.imagekit.io/utigodgni/WhatsApp%20Image%202026-08-11%20at%2009.44.55.jpeg" 
                     alt="Denis Lupo na dirkališču" 
                     className="w-20 h-20 rounded-2xl object-cover border-2 border-slate-700 opacity-90 hover:opacity-100 transition-opacity"
                     referrerPolicy="no-referrer"
@@ -471,12 +471,14 @@ export default function DrivingSimulatorPage() {
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-play-blue bg-play-blue/10 px-3 py-1 rounded-full inline-block">
                     {t('simulator_page.prog1_tag')}
                   </span>
-                  <img 
-                    src="https://res.cloudinary.com/pithqpe2/image/upload/v1788421442/AndrejSV_logo.png" 
-                    alt="Šola vožnje Andrej" 
-                    className="h-9 w-auto max-w-[130px] object-contain"
-                    referrerPolicy="no-referrer"
-                  />
+                  <div className="bg-slate-900 px-3 py-1.5 rounded-xl inline-flex items-center justify-center">
+                    <img 
+                      src="https://ik.imagekit.io/utigodgni/logo-inverted.png" 
+                      alt="Šola vožnje Andrej" 
+                      className="h-8 w-auto max-w-[130px] object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
                 </div>
 
                 <h3 className="text-xl font-display font-black uppercase text-slate-900 mb-3">

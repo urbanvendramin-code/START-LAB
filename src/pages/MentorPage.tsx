@@ -440,10 +440,10 @@ export default function MentorPage() {
                   { 
                     name: "Denis Lupo",
                     role: t('mentors.denis.role'),
-                    image: "https://res.cloudinary.com/pithqpe2/image/upload/v1788420590/WhatsApp_Image_2026-08-11_at_09.45.07.jpg",
+                    image: "https://ik.imagekit.io/utigodgni/WhatsApp%20Image%202026-08-11%20at%2009.45.07.jpeg",
                     images: [
-                      "https://res.cloudinary.com/pithqpe2/image/upload/v1788420590/WhatsApp_Image_2026-08-11_at_09.45.07.jpg",
-                      "https://res.cloudinary.com/pithqpe2/image/upload/v1788420590/WhatsApp_Image_2026-08-11_at_09.44.55.jpg"
+                      "https://ik.imagekit.io/utigodgni/WhatsApp%20Image%202026-08-11%20at%2009.45.07.jpeg",
+                      "https://ik.imagekit.io/utigodgni/WhatsApp%20Image%202026-08-11%20at%2009.44.55.jpeg"
                     ],
                     bg: "bg-rose-500/5 border-rose-500/15 hover:border-rose-500/35 text-rose-600 hover:scale-[1.01]", 
                     badgeColor: "bg-rose-500/12 text-rose-600",
