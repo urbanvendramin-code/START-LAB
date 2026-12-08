@@ -198,14 +198,6 @@ export default function Home() {
     <>
       {/* Hero Section */}
       <section className="relative pt-6 sm:pt-12 md:pt-16 lg:pt-20 pb-16 md:pb-28 px-4 md:px-6 min-h-screen flex items-center overflow-hidden">
-        {/* Crisp Winter Sky & Frost Mist Backdrop */}
-        <div
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse 80% 60% at 20% 20%, rgba(186, 230, 253, 0.45) 0%, transparent 65%), radial-gradient(ellipse 70% 55% at 85% 30%, rgba(125, 211, 252, 0.3) 0%, transparent 65%)',
-          }}
-        />
         {/* Modern Background with Photography */}
         <div className="absolute inset-0 z-0 opacity-35 mix-blend-multiply">
           <img 
@@ -277,8 +269,8 @@ export default function Home() {
              transition={{ duration: 0.8 }}
              className="relative lg:col-span-5"
           >
-            {/* Winter Frosted Hero Card with Cool Glacier Glow */}
-            <div className="relative rounded-[2.5rem] bg-gradient-to-br from-slate-900 via-[#0d1b2e] to-slate-950 p-3 shadow-[0_24px_60px_rgba(56,189,248,0.22)] border-4 border-slate-950 ring-1 ring-sky-300/40">
+            {/* Hero Video Card */}
+            <div className="relative rounded-[2.5rem] bg-slate-900 p-3 shadow-2xl border-4 border-slate-950">
                <div className="relative aspect-video lg:aspect-square w-full rounded-[2rem] overflow-hidden bg-slate-950 flex items-center justify-center">
                   <video 
                     ref={heroVideoRef}
@@ -308,9 +300,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12">
           <motion.div 
             whileHover={{ y: -5 }}
-            className="play-card p-6 sm:p-8 md:p-12 bg-gradient-to-br from-white via-white to-sky-50/70 relative overflow-hidden group border-2 border-sky-100"
+            className="play-card p-6 sm:p-8 md:p-12 bg-white relative overflow-hidden group border-2 border-slate-200/80"
           >
-            <div className="absolute top-0 right-0 w-24 h-24 bg-sky-400/10 rounded-bl-[4rem] flex items-center justify-center text-play-blue group-hover:scale-110 transition-transform">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-play-blue/10 rounded-bl-[4rem] flex items-center justify-center text-play-blue group-hover:scale-110 transition-transform">
               <Boxes size={40} className="mr-[-10px] mt-[-10px]" />
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-black mb-4 sm:mb-6 text-play-blue uppercase tracking-tight">{t('mission.title')}</h2>
@@ -320,7 +312,7 @@ export default function Home() {
           </motion.div>
           <motion.div 
             whileHover={{ y: -5 }}
-            className="play-card p-6 sm:p-8 md:p-12 bg-gradient-to-br from-white via-white to-sky-50/70 relative overflow-hidden group border-2 border-sky-100"
+            className="play-card p-6 sm:p-8 md:p-12 bg-white relative overflow-hidden group border-2 border-slate-200/80"
           >
             <div className="absolute top-0 right-0 w-24 h-24 bg-play-pink/10 rounded-bl-[4rem] flex items-center justify-center text-play-pink group-hover:scale-110 transition-transform">
               <Rocket size={40} className="mr-[-10px] mt-[-10px]" />
