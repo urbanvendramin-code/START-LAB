@@ -95,32 +95,32 @@ const PARTNER_CAROUSEL_LOGOS: CarouselPartner[] = [
   },
   {
     name: "Univerza v Novi Gorici",
-    logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/Safari.png",
+    logo: "https://ik.imagekit.io/utigodgni/19_Univerza-NG-600x600-1.jpg",
     href: "https://www-lfos.ung.si/"
   },
   {
     name: "Primorski tehnološki park",
-    logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/ptp.png",
+    logo: "https://ik.imagekit.io/utigodgni/cropped-PTP_favicon1-01.png",
     href: "https://popri.si/"
   },
   {
     name: "e-Hiša",
-    logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/ehisa-logo_NG.png",
+    logo: "https://ik.imagekit.io/utigodgni/images.png",
     href: "https://www.e-hisa.si/"
   },
   {
     name: "MIC Nova Gorica",
-    logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/MIC-Color.png",
+    logo: "https://ik.imagekit.io/utigodgni/mic.png",
     href: "https://mic.scng.si/domov/kontakti-mic/"
   },
   {
     name: "Ljudska univerza Nova Gorica",
-    logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/691a2fcb9ddde29f595659d7_LUNG_Logo.png",
+    logo: "https://ik.imagekit.io/utigodgni/00_logo%20LUNG%202022-01%20(2).jpg",
     href: "https://www.lung.si/"
   },
   {
     name: "Severno Primorska gospodarska zbornica",
-    logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788243429/SP_CMYK.png",
+    logo: "https://ik.imagekit.io/utigodgni/gospodarska%20zbornica.png",
     href: "https://www.gzs.si/spgz"
   },
   {
@@ -1123,42 +1123,42 @@ export default function PartnerPage() {
                      bg: "bg-play-pink/5 border-play-pink/15 hover:border-play-pink/35 text-play-pink hover:scale-[1.01]", 
                      badgeColor: "bg-play-pink/12 text-play-pink", 
                      href: "https://www-lfos.ung.si/",
-                     logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/Safari.png" 
+                     logo: "https://ik.imagekit.io/utigodgni/19_Univerza-NG-600x600-1.jpg" 
                    },
                    { 
                      key: 'item_ptp', 
                      bg: "bg-play-yellow/5 border-play-yellow/15 hover:border-play-yellow/35 text-play-yellow hover:scale-[1.01]", 
                      badgeColor: "bg-play-yellow/12 text-play-yellow", 
                      href: "https://popri.si/",
-                     logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/ptp.png" 
+                     logo: "https://ik.imagekit.io/utigodgni/cropped-PTP_favicon1-01.png" 
                    },
                    { 
                      key: 'item_ehisa', 
                      bg: "bg-play-teal/5 border-play-teal/15 hover:border-play-teal/35 text-play-teal hover:scale-[1.01]", 
                      badgeColor: "bg-play-teal/12 text-play-teal", 
                      href: "https://www.e-hisa.si/",
-                     logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/ehisa-logo_NG.png" 
+                     logo: "https://ik.imagekit.io/utigodgni/images.png" 
                    },
                    { 
                      key: 'item_mic', 
                      bg: "bg-play-blue/5 border-play-blue/15 hover:border-play-blue/35 text-play-blue hover:scale-[1.01]", 
                      badgeColor: "bg-play-blue/12 text-play-blue", 
                      href: "https://mic.scng.si/domov/kontakti-mic/",
-                     logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/MIC-Color.png" 
+                     logo: "https://ik.imagekit.io/utigodgni/mic.png" 
                    },
                    { 
                      key: 'item_lung', 
                      bg: "bg-play-purple/5 border-play-purple/15 hover:border-play-purple/35 text-play-purple hover:scale-[1.01]", 
                      badgeColor: "bg-play-purple/12 text-play-purple", 
                      href: "https://www.lung.si/",
-                     logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788246061/691a2fcb9ddde29f595659d7_LUNG_Logo.png" 
+                     logo: "https://ik.imagekit.io/utigodgni/00_logo%20LUNG%202022-01%20(2).jpg" 
                    },
                    { 
                      key: 'item_spgz', 
                      bg: "bg-brand-red/5 border-brand-red/15 hover:border-brand-red/35 text-brand-red hover:scale-[1.01]", 
                      badgeColor: "bg-brand-red/12 text-brand-red", 
                      href: "https://www.gzs.si/spgz",
-                     logo: "https://res.cloudinary.com/pithqpe2/image/upload/v1788243429/SP_CMYK.png",
+                     logo: "https://ik.imagekit.io/utigodgni/gospodarska%20zbornica.png",
                      logoClassName: "scale-135 sm:scale-140" 
                    },
                    { 
